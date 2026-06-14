@@ -1,6 +1,9 @@
 package com.gmail.vorkka.dev.mapandcompose.ui.screens
 
+import android.R
+import android.view.ContextThemeWrapper
 import android.widget.CalendarView
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -39,14 +42,23 @@ fun CalendarioInteroperableScreen() {
 
         AndroidView(
             factory = { context ->
-                CalendarView(context).apply {
+                val contextoTematizado =
+                    ContextThemeWrapper(context, R.style.Theme_DeviceDefault_Light)
+
+                CalendarView(contextoTematizado).apply {
                     setOnDateChangeListener { _, year, month, dayOfMonth ->
                         val mesReal = month + 1
                         fechaSeleccionada = "$dayOfMonth/$mesReal/$year"
                     }
                 }
             },
-            modifier = Modifier.wrapContentWidth()
+            modifier = Modifier
+                .wrapContentWidth()
+                .background(
+                    color = androidx.compose.ui.graphics.Color.White,
+                    shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
+                )
+                .padding(8.dp)
         )
 
         Spacer(modifier = Modifier.height(32.dp))
